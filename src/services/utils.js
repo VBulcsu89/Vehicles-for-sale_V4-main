@@ -1,6 +1,15 @@
 // drive_method és gearbox IntegerField → tartalék (magyar) jelentés
-export const HAJTAS = { 0: "Elsőkerék-hajtás", 1: "Hátsókerék-hajtás", 2: "Összkerék-hajtás" };
-export const VALTO = { 0: "Manuális", 1: "Automata" };
+export const HAJTAS = {
+  1: "Elsőkerék-hajtás",
+  2: "Hátsókerék-hajtás",
+  3: "Összkerék-hajtás",
+};
+
+export const VALTO = {
+  1: "Manuális",
+  2: "Automata",
+  3: "Fél-automata",
+};
 
 const getLocale = (lang) => (lang === "en" ? "en-US" : "hu-HU");
 

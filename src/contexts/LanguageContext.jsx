@@ -118,8 +118,8 @@ const translations = {
     removeFromFavorites: "Eltávolítás a kedvencek közül",
     addToFavorites: "Hozzáadás a kedvencekhez",
 
-    gearboxMap: { 0: "Manuális", 1: "Automata" },
-    driveMap: { 0: "Elsőkerék-hajtás", 1: "Hátsókerék-hajtás", 2: "Összkerék-hajtás" },
+    gearboxMap: { 1: "Manuális", 2: "Automata", 3: "Fél-automata" },
+    driveMap: { 1: "Elsőkerék-hajtás", 2: "Hátsókerék-hajtás", 3: "Összkerék-hajtás" },
 
     deleteForbidden: "Nincs jogosultságod a törléshez.",
     sessionExpired: "A munkamenet lejárt, jelentkezz be újra.",
@@ -241,8 +241,8 @@ const translations = {
     removeFromFavorites: "Remove from favorites",
     addToFavorites: "Add to favorites",
 
-    gearboxMap: { 0: "Manual", 1: "Automatic" },
-    driveMap: { 0: "Front-wheel drive", 1: "Rear-wheel drive", 2: "All-wheel drive" },
+    gearboxMap: { 1: "Manual", 2: "Automatic", 3: "Semi-automatic" },
+    driveMap: { 1: "Front-wheel drive", 2: "Rear-wheel drive", 3: "All-wheel drive" },
 
     deleteForbidden: "You do not have permission to delete this car.",
     sessionExpired: "Your session has expired, please log in again.",
