@@ -1,26 +1,78 @@
-.fav-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1.25rem;
-    text-align: left;
-    font: inherit;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    cursor: pointer;
+/* =========================================
+   KEDVENCEK OLDAL HÁTTÉR – Nappali & Éjszakai
+   ========================================= */
+
+.favorites,
+.favorites-empty {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 5.25rem clamp(1rem, 4vw, 3rem) 4rem;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: #0f172a;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.14)),
+    url('/images/favorites-bg-day.webp');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  transition: background-image 0.3s ease-in-out;
 }
 
-.fav-card:focus-visible {
-    outline: 3px solid #93c5fd;
-    outline-offset: 2px;
+[data-theme="dark"] .favorites,
+[data-theme="dark"] .favorites-empty {
+  color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(6, 10, 22, 0.25), rgba(6, 10, 22, 0.4)),
+    url('/images/favorites-bg-night.webp');
 }
 
-.fav-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #1f2937;
+.favorites *,
+.favorites-empty * {
+  box-sizing: border-box;
 }
+
+/* Üres állapot – középre igazított üvegdoboz */
+.favorites-empty {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 7rem;
+}
+
+.favorites-empty h2 {
+  margin: 0;
+  padding: 1rem 1.75rem;
+  border-radius: 14px;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: #0f172a;
+  background: rgba(235, 241, 248, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 12px 28px -6px rgba(15, 23, 42, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .favorites-empty h2 {
+  color: #f8fafc;
+  background: rgba(11, 17, 32, 0.5);
+  border: 1px solid rgba(148, 197, 255, 0.3);
+  box-shadow:
+    0 16px 32px -6px rgba(0, 0, 0, 0.68),
+    0 0 14px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================================
+   FEJLÉC ÉS "ÖSSZES TÖRLÉSE" GOMB
+   ========================================= */
 
 .favorites-header {
   display: flex;
@@ -28,21 +80,184 @@
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.favorites > h2,
+.favorites-header h2 {
+  display: inline-block;
+  margin: 0 1rem 1rem 0;
+  padding: 0.65rem 1.25rem;
+  border-radius: 14px;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  background: rgba(235, 241, 248, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 10px 24px -6px rgba(15, 23, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .favorites > h2,
+[data-theme="dark"] .favorites-header h2 {
+  color: #f8fafc;
+  background: rgba(11, 17, 32, 0.48);
+  border: 1px solid rgba(148, 197, 255, 0.28);
+  box-shadow:
+    0 14px 28px -6px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
 .clear-favorites {
-  padding: 0.5rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: crimson;
-  background: transparent;
-  border: 2px solid crimson;
-  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  margin-bottom: 1.25rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #b91c1c;
+  background: rgba(254, 242, 242, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(220, 38, 38, 0.55);
+  border-radius: 10px;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  box-shadow:
+    0 6px 14px -3px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .clear-favorites:hover {
-  background: crimson;
-  color: #fff;
+  transform: translateY(-2px);
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 10px 20px -4px rgba(220, 38, 38, 0.45);
+}
+
+[data-theme="dark"] .clear-favorites {
+  color: #fda4af;
+  background: rgba(69, 10, 20, 0.52);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .clear-favorites:hover {
+  background: #e11d48;
+  border-color: #fb7185;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.45);
+}
+
+/* =========================================
+   KEDVENC AUTÓK RÁCSA ÉS 3D FÜSTÜVEG KÁRTYÁK
+   ========================================= */
+
+.vehicle-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.fav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  background: rgba(235, 241, 248, 0.44);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 14px 28px -8px rgba(15, 23, 42, 0.3),
+    0 4px 10px -2px rgba(15, 23, 42, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.fav-card:hover {
+  transform: translateY(-4px);
+  background: rgba(245, 248, 252, 0.62);
+  box-shadow:
+    0 20px 36px -8px rgba(15, 23, 42, 0.4),
+    inset 0 1px 0 #ffffff;
+}
+
+.fav-card:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.fav-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+.fav-card .card-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.fav-card .price {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 8px;
+  color: #0f172a;
+  background: rgba(241, 246, 252, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.2);
+}
+
+/* Éjszakai mód kártyák */
+[data-theme="dark"] .fav-card {
+  background: rgba(11, 17, 32, 0.48);
+  border: 1px solid rgba(148, 197, 255, 0.28);
+  box-shadow:
+    0 16px 32px -6px rgba(0, 0, 0, 0.68),
+    0 0 12px rgba(56, 189, 248, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .fav-card:hover {
+  background: rgba(18, 28, 50, 0.65);
+  border-color: rgba(125, 211, 252, 0.55);
+  box-shadow:
+    0 22px 40px -6px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .fav-title {
+  color: #f8fafc;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] .fav-card .card-sub {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .fav-card .price {
+  color: #38bdf8;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    0 0 10px rgba(56, 189, 248, 0.18);
 }
