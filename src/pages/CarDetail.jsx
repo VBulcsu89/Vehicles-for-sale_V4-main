@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { fetchCar, deleteCar, imgUrl } from "../services/api";
+import { getCarVisual } from "../services/carVisuals";
 import { useAuth } from "../contexts/AuthContext";
 import { useLanguage } from "../contexts/LanguageContext.jsx";
+import "../css/Cardetail.css";
 
 export default function CarDetail() {
   const { id } = useParams();
@@ -53,64 +55,138 @@ export default function CarDetail() {
 
   if (!isLoggedIn) {
     return (
-      <p style={{ padding: "1rem" }}>
-        {t.loginToViewPrefix}
-        <Link to="/login">{t.loginToViewLink}</Link>
-        {t.loginToViewSuffix}
-      </p>
+      <div className="car-detail-page">
+        <p className="car-detail-state">
+          {t.loginToViewPrefix}
+          <Link to="/login">{t.loginToViewLink}</Link>
+          {t.loginToViewSuffix}
+        </p>
+      </div>
     );
   }
 
-  if (errorKey) return <p style={{ padding: "1rem" }}>{t[errorKey]}</p>;
-  if (!car) return <p style={{ padding: "1rem" }}>{t.loading}</p>;
+  if (errorKey) {
+    return (
+      <div className="car-detail-page">
+        <p className="car-detail-state">{t[errorKey]}</p>
+      </div>
+    );
+  }
+
+  if (!car) {
+    return (
+      <div className="car-detail-page">
+        <p className="car-detail-state">{t.loading}</p>
+      </div>
+    );
+  }
+
+  const visual = getCarVisual({ ...car, id: car.id ?? id });
+  const firstImg = Array.isArray(car.images) ? car.images[0] : car.images;
+  const fallbackSrc = firstImg
+    ? imgUrl(typeof firstImg === "string" ? firstImg : firstImg?.image)
+    : "";
+  const imgSrc = visual?.src || fallbackSrc;
 
   return (
-    <div style={{ padding: "1rem" }}>
-      <h1>
-        {car.gyarto} {car.model} {car.type}
-      </h1>
+    <div className="car-detail-page">
+      <div className="car-detail-container">
+        <div className="car-detail-top">
+          <Link to="/" className="car-detail-back">
+            ← {t.home || "Home"}
+          </Link>
+        </div>
 
-      {car.images && (
-        <img
-          src={imgUrl(car.images)}
-          alt={`${car.gyarto} ${car.model}`}
-          style={{ maxWidth: "100%", width: 480 }}
-        />
-      )}
+        <article className="car-detail-card">
+          <div className="car-detail-header">
+            <h1 className="car-detail-title">
+              {car.gyarto} {car.model} {car.type}
+            </h1>
+            <p className="car-detail-price">{car.price_eur} EUR</p>
+          </div>
 
-      <ul>
-        <li>{t.manufacturer}: {car.gyarto}</li>
-        <li>{t.licensePlate}: {car.template_plate}</li>
-        <li>{t.engine}: {car.eng_volume}</li>
-        <li>{t.power}: {car.le} {t.hpUnit}</li>
-        <li>{t.colour}: {car.colour}</li>
-        <li>{t.vin}: {car.vin_code}</li>
-        <li>{t.gearbox}: {t.gearboxMap?.[car.gearbox] ?? car.gearbox}</li>
-        <li>{t.drive}: {t.driveMap?.[car.drive_method] ?? car.drive_method}</li>
-        <li>
-          {t.extras}: {car.extras?.map((x) => x.extra).join(", ") || t.none}
-        </li>
-        <li>
-          {t.registrationDate}:{" "}
-          {car.registration_date
-            ? new Date(car.registration_date).toLocaleDateString(locale)
-            : t.notSpecified}
-        </li>
-        <li>
-          {t.mileage}:{" "}
-          {car.mileages_km != null
-            ? `${Number(car.mileages_km).toLocaleString(locale)} km`
-            : t.notSpecified}
-        </li>
-        <li>{t.price}: {car.price_eur} EUR</li>
-        <li>{t.uploader}: {car.owner ?? t.unknown}</li>
-      </ul>
+          {imgSrc && (
+            <div className="car-detail-showcase">
+              <img
+                src={imgSrc}
+                alt={`${car.gyarto} ${car.model}`}
+                className="car-detail-img"
+                onError={(e) => {
+                  if (fallbackSrc && e.currentTarget.src !== fallbackSrc) {
+                    e.currentTarget.src = fallbackSrc;
+                  }
+                }}
+              />
+            </div>
+          )}
 
-      {canManageCar(car) && (
-        <button type="button" onClick={handleDelete} disabled={deleting}>
-          {deleting ? t.deleting : t.delete}
-        </button>
-      )}
+          <ul className="car-detail-specs">
+            <li>
+              <strong>{t.manufacturer}</strong>
+              {car.gyarto}
+            </li>
+            <li>
+              <strong>{t.licensePlate}</strong>
+              {car.template_plate}
+            </li>
+            <li>
+              <strong>{t.engine}</strong>
+              {car.eng_volume}
+            </li>
+            <li>
+              <strong>{t.power}</strong>
+              {car.le} {t.hpUnit}
+            </li>
+            <li>
+              <strong>{t.colour}</strong>
+              {car.colour}
+            </li>
+            <li>
+              <strong>{t.vin}</strong>
+              {car.vin_code}
+            </li>
+            <li>
+              <strong>{t.gearbox}</strong>
+              {t.gearboxMap?.[car.gearbox] ?? car.gearbox}
+            </li>
+            <li>
+              <strong>{t.drive}</strong>
+              {t.driveMap?.[car.drive_method] ?? car.drive_method}
+            </li>
+            <li>
+              <strong>{t.extras}</strong>
+              {car.extras?.map((x) => x.extra).join(", ") || t.none}
+            </li>
+            <li>
+              <strong>{t.registrationDate}</strong>
+              {car.registration_date
+                ? new Date(car.registration_date).toLocaleDateString(locale)
+                : t.notSpecified}
+            </li>
+            <li>
+              <strong>{t.mileage}</strong>
+              {car.mileages_km != null
+                ? `${Number(car.mileages_km).toLocaleString(locale)} km`
+                : t.notSpecified}
+            </li>
+            <li>
+              <strong>{t.uploader}</strong>
+              {car.owner ?? t.unknown}
+            </li>
+          </ul>
+
+          {canManageCar(car) && (
+            <button
+              type="button"
+              className="car-detail-delete"
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? t.deleting : t.delete}
+            </button>
+          )}
+        </article>
+      </div>
     </div>
   );
 }

@@ -592,3 +592,51 @@
   margin: 0;
   line-height: 1.1;
 }
+
+
+/* =========================================================
+   FŐOLDALI KÁRTYÁK – ÁTLÁTSZÓ .WEBP AUTÓILLUSZTRÁCIÓK
+   ========================================================= */
+.card .card-img-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(15, 23, 42, 0.14) 0%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+.card .card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 10px rgba(15, 23, 42, 0.28));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.04);
+}
+
+[data-theme="dark"] .card .card-img-btn {
+  background: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(15, 23, 42, 0.45) 60%,
+    rgba(15, 23, 42, 0.2) 100%
+  );
+}
+
+[data-theme="dark"] .card .card-img {
+  filter: brightness(0.92) contrast(1.05)
+    drop-shadow(0 12px 14px rgba(0, 0, 0, 0.65));
+}

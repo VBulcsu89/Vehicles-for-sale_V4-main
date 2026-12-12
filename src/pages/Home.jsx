@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { fetchCars, imgUrl } from "../services/api";
 import { HAJTAS, VALTO, ft, datum, year } from "../services/utils";
 import { VehicleDetails } from "../components/VehicleDetails";
+import { getCarVisual } from "../services/carVisuals";
 import "../index.css";
 import "../css/Home.css";
 import FavoriteButton from "../components/FavoriteButton";
@@ -11,18 +12,25 @@ import { useLanguage } from "../contexts/LanguageContext.jsx";
 /* Autó kártya (SerHome adatai) */
 function CarCard({ car, onOpen }) {
   const { t } = useLanguage();
+  const visual = getCarVisual(car);
   const first = Array.isArray(car.images) ? car.images[0] : car.images;
-  const src = imgUrl(typeof first === "string" ? first : first?.image);
+  const fallbackSrc = imgUrl(typeof first === "string" ? first : first?.image);
+  const src = visual?.src || fallbackSrc;
 
   return (
     <article className="card">
-      <button type="button" className="primary" onClick={() => onOpen(car.id)}>
+      <button type="button" className="primary card-img-btn" onClick={() => onOpen(car.id)}>
         {src ? (
           <img
             className="card-img"
             src={src}
             alt={`${car.gyarto} ${car.model}`}
             loading="lazy"
+            onError={(e) => {
+              if (fallbackSrc && e.currentTarget.src !== fallbackSrc) {
+                e.currentTarget.src = fallbackSrc;
+              }
+            }}
           />
         ) : (
           <span className="card-img placeholder">{t.noImage}</span>
