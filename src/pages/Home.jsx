@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { fetchCars, imgUrl } from "../services/api";
+import { fetchCars, deleteCar, imgUrl } from "../services/api";
 import { HAJTAS, VALTO, ft, datum, year } from "../services/utils";
 import { VehicleDetails } from "../components/VehicleDetails";
 import { getCarVisual } from "../services/carVisuals";
@@ -8,9 +8,11 @@ import "../css/Home.css";
 import FavoriteButton from "../components/FavoriteButton";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { useAuth } from "../contexts/AuthContext";
+import { useVehicleContext } from "../contexts/VehicleContext";
 
 /* Autó kártya (SerHome adatai) */
-function CarCard({ car, onOpen }) {
+function CarCard({ car, onOpen, onDelete }) {
   const { t } = useLanguage();
   const visual = getCarVisual(car);
   const first = Array.isArray(car.images) ? car.images[0] : car.images;
@@ -83,6 +85,16 @@ function CarCard({ car, onOpen }) {
           <Link to={`/cars/${car.id}`}>{t.details}</Link>
         </div>
       </dl>
+
+      {car.can_delete && (
+        <button
+          type="button"
+          className="delete-car card-delete"
+          onClick={() => onDelete(car)}
+        >
+          {t.delete ?? "Törlés"}
+        </button>
+      )}
     </article>
   );
 }
@@ -99,6 +111,8 @@ const EMPTY = {
 
 export default function Home() {
   const { t } = useLanguage();
+  const { isLoggedIn } = useAuth();
+  const { removeFromFavorites } = useVehicleContext();
   const [cars, setCars] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ok | error
   const [error, setError] = useState("");
@@ -108,6 +122,18 @@ export default function Home() {
 
   const set = (patch) => setF((p) => ({ ...p, ...patch }));
 
+  const handleDelete = async (car) => {
+    if (!window.confirm(t.confirmDelete ?? "Biztosan törlöd ezt az autót?")) return;
+    try {
+      await deleteCar(car.id);
+      removeFromFavorites(car.id);
+      setCars((prev) => prev.filter((c) => c.id !== car.id));
+    } catch (e) {
+      alert(e.message);
+    }
+  };
+
+  // Be- és kijelentkezéskor újratöltjük a listát, mert a can_delete a felhasználótól függ
   useEffect(() => {
     const ctrl = new AbortController();
     fetchCars(ctrl.signal)
@@ -121,7 +147,7 @@ export default function Home() {
         setStatus("error");
       });
     return () => ctrl.abort();
-  }, []);
+  }, [isLoggedIn]);
 
   // A szűrők opciói magukból az autókból jönnek
   const gyartok = useMemo(() => [...new Set(cars.map((c) => c.gyarto))].sort(), [cars]);
@@ -286,14 +312,25 @@ export default function Home() {
 
           <div className="grid">
             {shown.map((c) => (
-              <CarCard key={c.id} car={c} onOpen={setOpenId} />
+              <CarCard
+                key={c.id}
+                car={c}
+                onOpen={setOpenId}
+                onDelete={handleDelete}
+              />
             ))}
           </div>
         </main>
       </div>
 
       {openId !== null && (
-        <VehicleDetails id={openId} onClose={() => setOpenId(null)} />
+        <VehicleDetails
+          id={openId}
+          onClose={() => setOpenId(null)}
+          onDeleted={(carId) =>
+            setCars((prev) => prev.filter((c) => c.id !== carId))
+          }
+        />
       )}
     </div>
   );

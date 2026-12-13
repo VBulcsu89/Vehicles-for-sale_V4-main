@@ -47,6 +47,7 @@ function NavBar({ theme, toggleTheme }) {
         </NavLink>
         <NavLink to="/about" className="nav-link">
           {t.navAbout}
+          <NavLink to="/UploadCar" className="nav-link">Upload Car</NavLink>
         </NavLink>
       </div>
 

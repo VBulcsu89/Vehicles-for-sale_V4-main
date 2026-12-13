@@ -202,3 +202,19 @@
     grid-template-columns: 1fr;
   }
 }
+.card-delete {
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: crimson;
+  background: transparent;
+  border: 2px solid crimson;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card-delete:hover {
+  background: crimson;
+  color: #fff;
+}

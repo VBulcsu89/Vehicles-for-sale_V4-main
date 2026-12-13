@@ -66,12 +66,16 @@ export function AuthProvider({ children }) {
     return isStaff || (!!username && car.owner === username);
   };
 
+  // Törlés: staff vagy a feltöltő (ugyanaz a szabály, mint a módosításnál)
+  const canDeleteCar = (car) => canManageCar(car);
+
   const value = {
     isLoggedIn: !!token,
     username,
     isStaff,
     isSuperuser,
     canManageCar,
+    canDeleteCar,
     login,
     logout,
   };

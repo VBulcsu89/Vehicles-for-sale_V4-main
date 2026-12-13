@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { fetchCar } from "../services/api";
+import { fetchCar, deleteCar } from "../services/api";
 import { HAJTAS, VALTO, ft, datum } from "../services/utils";
 import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { useVehicleContext } from "../contexts/VehicleContext";
 import "../index.css";
 import "../css/VehicleDetails.css";
 
@@ -15,10 +16,12 @@ function Plate({ value, label }) {
 }
 
 // Egy autó részletes adatai felugró ablakban (/des/<id>/ – SerDes)
-export function VehicleDetails({ id, onClose }) {
+export function VehicleDetails({ id, onClose, onDeleted }) {
   const [car, setCar] = useState(null);
   const [err, setErr] = useState("");
+  const [deleting, setDeleting] = useState(false);
   const { t } = useLanguage();
+  const { removeFromFavorites } = useVehicleContext();
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -35,6 +38,21 @@ export function VehicleDetails({ id, onClose }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+
+  const handleDelete = async () => {
+    if (!window.confirm(t.confirmDelete ?? "Biztosan törlöd ezt az autót?")) return;
+
+    setDeleting(true);
+    try {
+      await deleteCar(car.id);
+      removeFromFavorites(car.id);
+      onDeleted?.(car.id);
+      onClose();
+    } catch (e) {
+      alert(e.message);
+      setDeleting(false);
+    }
+  };
 
   return (
     <div className="overlay" onClick={onClose}>
@@ -99,6 +117,12 @@ export function VehicleDetails({ id, onClose }) {
                 <dt>{t.registrationDate}</dt>
                 <dd>{datum(car.registration_date)}</dd>
               </div>
+              <div>
+                <dt>{t.mileage ?? "Futásteljesítmény"}</dt>
+                <dd>
+                  {car.mileages_km != null ? `${ft(car.mileages_km)} km` : "–"}
+                </dd>
+              </div>
             </dl>
 
             <h3 className="sub">{t.extras}</h3>
@@ -110,6 +134,17 @@ export function VehicleDetails({ id, onClose }) {
               </ul>
             ) : (
               <p className="card-sub">{t.noExtras}</p>
+            )}
+
+            {car.can_delete && (
+              <button
+                type="button"
+                className="delete-car"
+                onClick={handleDelete}
+                disabled={deleting}
+              >
+                {deleting ? "…" : t.delete ?? "Törlés"}
+              </button>
             )}
           </>
         )}

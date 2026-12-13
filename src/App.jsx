@@ -9,6 +9,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import CarDetail from "./pages/CarDetail.jsx";
 import useTheme from "./contexts/useTheme.js";
+import UploadCar from "./pages/UploadCar.jsx";
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/cars/:id" element={<CarDetail />} />
+          <Route path="/UploadCar" element={<UploadCar />} />
         </Routes>
       </main>
     </>
